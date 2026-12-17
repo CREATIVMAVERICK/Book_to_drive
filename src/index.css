@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .accent-gradient {
+    background: linear-gradient(90deg, #EF4444 0%, #F97316 100%);
+  }
+
+  .accent-gradient-subtle {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(249, 115, 22, 0.08) 100%);
+  }
+
+  .accent-text {
+    background: linear-gradient(90deg, #EF4444 0%, #F97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-card {
+    background: rgba(18, 18, 18, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-card-hover {
+    background: rgba(24, 24, 24, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-panel {
+    background: rgba(14, 14, 14, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .glass-modal-backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-header {
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.18);
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.18);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+  }
+
+  .scan-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.4), transparent);
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .radial-bg {
+    background: radial-gradient(circle at top right, #1a1a1a 0%, #0A0A0A 60%);
+  }
+
+  .cockpit-grid {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+  }
+  .btn-primary-red {
+    background-color: #E53E3E;
+    color: #FFFFFF;
+    transition: all 0.2s ease;
+  }
+  .btn-primary-red:hover {
+    background-color: #DC2626;
+    box-shadow: 0 0 20px rgba(229, 62, 62, 0.4);
+  }
+
+  .badge-red {
+    background: rgba(229, 62, 62, 0.12);
+    color: #FC8181;
+    border: 1px solid rgba(229, 62, 62, 0.25);
+  }
+
+  .badge-green {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+
+  .road-perspective-bg {
+    position: relative;
+    background-image: 
+      radial-gradient(ellipse at 50% 100%, rgba(229, 62, 62, 0.08) 0%, transparent 65%),
+      linear-gradient(to bottom, #080808 0%, #0D0D0D 50%, #080808 100%);
+  }
+
+  .road-lines {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    height: 480px;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 38px,
+      rgba(239, 68, 68, 0.3) 38px,
+      rgba(239, 68, 68, 0.3) 60px
+    );
+    background-size: 100% 60px;
+    clip-path: polygon(50% 0%, 90% 100%, 10% 100%);
+    opacity: 0.25;
+    pointer-events: none;
+    animation: roadDashMove 6s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,1) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,1) 100%);
+  }
+
+  /* Dual glowing neon edge markers */
+  .road-lines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(239, 68, 68, 0.2) 100%);
+    clip-path: polygon(50% 0%, 50.5% 0%, 90% 100%, 89% 100%);
+    opacity: 0.6;
+  }
+  .road-lines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(239, 68, 68, 0.2) 100%);
+    clip-path: polygon(50% 0%, 49.5% 0%, 10% 100%, 11% 100%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes roadDashMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 60px;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-hud {
+  animation: scan 3s ease-in-out infinite;
+}

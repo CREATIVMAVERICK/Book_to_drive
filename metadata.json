@@ -1,0 +1,6 @@
+{
+  "name": "BookToDrive",
+  "description": "Production-ready automotive dealership platform with customer vehicle discovery, AI concierge, test-drive booking, inventory, sales pipeline, and dealer CRM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
